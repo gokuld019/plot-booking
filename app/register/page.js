@@ -51,7 +51,7 @@ export default function RegisterPage() {
       {/* Background image */}
       <Image
         src="/intro.png"
-        alt="Sri Housing Infra"
+        alt="Genuine Property Developers"
         fill
         priority
         style={{ objectFit: "cover", zIndex: 0 }}

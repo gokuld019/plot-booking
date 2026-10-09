@@ -49,7 +49,7 @@ export default function LoginPage() {
       {/* Background image */}
       <Image
         src="/intro1.jpeg"
-        alt="Sri Housing Infra"
+        alt="Genuine Property Developers"
         fill
         priority
         style={{ objectFit: "contain", objectPosition: "center", zIndex: 0 }}

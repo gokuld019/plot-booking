@@ -38,7 +38,7 @@ const RAZORPAY_SCRIPT = "https://checkout.razorpay.com/v1/checkout.js";
 
 const BOOKING_CONFIG = {
   holdMinutes: 10, // how long the plot is held while the customer checks out
-  brandName: "Sri Housing Infra",
+  brandName: "Genuine Property Developers",
   brandColor: "#1c2620",
   plans: [
     {

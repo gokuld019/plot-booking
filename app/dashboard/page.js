@@ -218,7 +218,7 @@ export default function DashboardPage() {
                 Trusted by our happy customers.
               </p>
               <Link
-                href="/projects"
+                href="/allprojects"
                 className="inline-block bg-red-800 hover:bg-red-800 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors"
               >
                 Explore Projects →
@@ -246,7 +246,7 @@ export default function DashboardPage() {
           {/* Projects header */}
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-lg font-bold">Explore Our Projects</h2>
-            <Link href="/projects" className="text-sm text-red-700 font-semibold">
+            <Link href="/allprojects" className="text-sm text-red-700 font-semibold">
               View All Projects →
             </Link>
           </div>
@@ -268,7 +268,7 @@ export default function DashboardPage() {
 
           {/* Why choose us */}
           <div className="bg-white rounded-xl p-5 border border-gray-200 mt-6">
-            <h3 className="text-[15px] font-bold mb-4">Why Choose Sri Housing Infra?</h3>
+            <h3 className="text-[15px] font-bold mb-4">Why Choose Genuine Property Developers?</h3>
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
               {WHY_US.map((w) => {
                 const Icon = w.icon;

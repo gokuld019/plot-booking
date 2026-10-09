@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import {
   Building2, LayoutGrid, CheckCircle2, Clock, Search, ChevronDown,
   SlidersHorizontal, RotateCcw, MapPin, ArrowRight, Heart, Star,
@@ -308,9 +309,12 @@ export default function ProjectsPage() {
                       </div>
 
                       <div className="flex gap-2">
-                        <button className="flex-1 rounded-lg bg-red-800 py-2.5 text-[13px] font-semibold text-white transition hover:bg-red-800">
+                        <Link
+                          href={`/projects/${p.id}`}
+                          className="flex-1 rounded-lg bg-red-800 py-2.5 text-center text-[13px] font-semibold text-white transition hover:bg-red-800"
+                        >
                           View Details
-                        </button>
+                        </Link>
                         <button className="flex-1 rounded-lg border border-red-800/30 py-2.5 text-[13px] font-semibold text-red-800 transition hover:bg-red-50">
                           Book a Visit
                         </button>
@@ -352,7 +356,7 @@ export default function ProjectsPage() {
                 <Building2 className="h-5 w-5 text-white" />
               </div>
               <div>
-                <p className="font-semibold">Why Choose SRI Housing Infra?</p>
+                <p className="font-semibold">Why Choose Genuine Property Developers?</p>
                 <p className="text-xs text-neutral-500">Trusted legacy of quality plotted developments.</p>
               </div>
             </div>
