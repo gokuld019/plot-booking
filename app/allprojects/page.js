@@ -1,3 +1,5 @@
+// app/allprojects/page.js
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -37,6 +39,50 @@ const quickLinks = [
   { icon: Calendar, title: "Site Visits", desc: "1 visit scheduled" },
   { icon: Heart, title: "Saved Projects", desc: "3 projects saved" },
 ];
+
+/* ───────────────────────────── Project images ───────────────────────────── */
+
+// Frontend-only project images (files live in /public).
+// Matched by a keyword found in the project name. Any project with no match gets the default image.
+// TEMPORARY: when the backend sends images, set USE_LOCAL_IMAGES to false (or delete this block)
+// and the API images are used instead.
+const USE_LOCAL_IMAGES = true;
+const LOCAL_PROJECT_IMAGES = [
+  { match: "mahalakshmi", src: "/sdb.jpeg" },
+  { match: "alankar", src: "/alankar.jpeg" },
+  { match: "rathinam", src: "/rathinam.jpeg" },
+  { match: "amudham", src: "/amudham.jpeg" },
+];
+const DEFAULT_PROJECT_IMAGE = "/projects/default.svg";
+
+function findLocalImage(name) {
+  const n = String(name || "").toLowerCase();
+  const hit = LOCAL_PROJECT_IMAGES.find((x) => n.includes(x.match));
+  return hit ? hit.src : DEFAULT_PROJECT_IMAGE;
+}
+
+// Local image first (while USE_LOCAL_IMAGES is on), otherwise the API image, otherwise the local match
+function getProjectImage(p) {
+  const name = p.title || p.name;
+  if (USE_LOCAL_IMAGES) return findLocalImage(name);
+  return p.cover_image || (p.images && p.images[0]) || findLocalImage(name);
+}
+
+// Card image with a fallback if the file fails to load
+function ProjectImage({ src, alt }) {
+  const [failed, setFailed] = useState(false);
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={failed ? DEFAULT_PROJECT_IMAGE : src}
+      alt={alt}
+      loading="lazy"
+      decoding="async"
+      onError={() => setFailed(true)}
+      className="aspect-[16/10] w-full bg-neutral-100 object-cover"
+    />
+  );
+}
 
 /* ───────────────────────────── Helpers ───────────────────────────── */
 
@@ -113,7 +159,7 @@ export default function ProjectsPage() {
               id: p.id,
               name: p.title || "Untitled Project",
               location: `${p.location || ""}${p.city ? `, ${p.city}` : ""}`.trim() || "Chennai",
-              img: p.cover_image || (p.images && p.images[0]) || "/plot-1.jpg",
+              img: getProjectImage(p),
               status: capitalize(p.status) || "Ongoing",
               tag: p.project_type ? capitalize(p.project_type) : "DTCP Approved",
               plots: `${p.total_plots || 0} Plots`,
@@ -264,7 +310,7 @@ export default function ProjectsPage() {
                 {visible.map((p) => (
                   <article key={p.id} className="overflow-hidden rounded-xl border border-black/5 transition hover:shadow-md">
                     <div className="relative">
-                      <img src={p.img} alt="" className="h-[150px] w-full object-cover" />
+                      <ProjectImage src={p.img} alt={p.name} />
                       <span className={`absolute left-3 top-3 rounded-md px-2.5 py-1 text-[11px] font-medium ${statusStyles[p.status] || statusStyles.Ongoing}`}>
                         {p.status}
                       </span>
